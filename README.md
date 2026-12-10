@@ -1,4 +1,4 @@
-# KV6014 Escape Room
+# Signal Lost: Root Access – An Engaging Escape Room Experience for Beginners 
 
 ## How to Play the Build
 1. Install [Unity Hub](https://unity.com/download) and create an license (if not)
