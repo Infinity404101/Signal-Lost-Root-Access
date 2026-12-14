@@ -75,6 +75,11 @@ public class SignalHUD : MonoBehaviour
     void Update()
     {
         if (!detector || !fill) return;
+
+        bool on = detector.IsActive;
+        if (canvasGO.activeSelf != on) canvasGO.SetActive(on);
+        if (!on) return;
+
         float s = detector.Signal;
         fill.fillAmount = s;
         fill.color = color.Evaluate(s);

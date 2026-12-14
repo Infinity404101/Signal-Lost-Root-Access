@@ -37,12 +37,10 @@ public class HandheldDetector : MonoBehaviour
 
     void Build()
     {
-        Transform cam = detector.origin ? detector.origin : transform;
-
         root = new GameObject("HandheldDetector").transform;
-        root.SetParent(cam, false);
-        root.localPosition = localPosition;
-        root.localRotation = Quaternion.Euler(localEuler);
+        root.SetParent(transform, false);
+        root.localPosition = Vector3.zero;
+        root.localRotation = Quaternion.identity;
 
         bodyMat   = MakeMat(new Color(0.18f, 0.2f, 0.17f), false);
         screenMat = MakeMat(new Color(0.02f, 0.05f, 0.02f), true);
@@ -88,6 +86,15 @@ public class HandheldDetector : MonoBehaviour
     {
         if (!detector || root == null) return;
 
+        if (!detector.IsActive)
+        {
+            SetEmission(screenMat, Color.black);
+            SetEmission(bulbMat, Color.black);
+            bulbLight.intensity = 0f;
+            foreach (var m in ledMats) SetEmission(m, Color.black);
+            return;
+        }
+
         float s = detector.Signal;
         bool active = s > detector.threshold;
         Color c = color.Evaluate(s);
@@ -96,9 +103,9 @@ public class HandheldDetector : MonoBehaviour
         float t = Time.time * swaySpeed;
         Vector3 sway = new Vector3(Mathf.Sin(t) * swayAmount, Mathf.Sin(t * 2f) * swayAmount * 0.7f, 0f);
         sway += Random.insideUnitSphere * (s * s * 0.0015f);
-        root.localPosition = localPosition + sway;
+        root.localPosition = sway;
 
-        
+
         float wob = s * 8f;
         antennaPivot.localRotation = Quaternion.Euler(
             -12f + (Mathf.PerlinNoise(Time.time * 6f, 0f) - 0.5f) * wob,

@@ -29,6 +29,14 @@ public class SignalDetector : MonoBehaviour
     public bool autoCreateHUD = true;
     public bool autoCreateHandheld = true;
 
+    [Header("Pickup")]
+    public HoldableItem holdable;
+    public bool requireHeld = true;
+
+    public bool IsActive =>
+        !requireHeld ||
+        (holdable != null && PlayerHolder.Instance != null && PlayerHolder.Instance.Held == holdable);
+
     public UnityEvent<float> onSignalChanged;
 
     public float Signal { get; private set; }
@@ -40,6 +48,8 @@ public class SignalDetector : MonoBehaviour
 
     void Awake()
     {
+        if (!holdable) holdable = GetComponent<HoldableItem>();
+
         if (!origin) origin = Camera.main ? Camera.main.transform : transform;
 
         audioSrc = gameObject.AddComponent<AudioSource>();
@@ -57,6 +67,12 @@ public class SignalDetector : MonoBehaviour
 
     void Update()
     {
+        if (!IsActive)
+        {
+            Signal = 0f; velocity = 0f; beepTimer = 0f;
+            return;
+        }
+
         float raw = Sample();
         Signal = Mathf.SmoothDamp(Signal, raw, ref velocity, smoothing);
         onSignalChanged?.Invoke(Signal);
