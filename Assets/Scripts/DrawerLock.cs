@@ -6,6 +6,11 @@ public class DrawerLock : MonoBehaviour
     public string correctCode = "LOCK";
     public float interactDistance = 3f;
 
+    // Optional: the part that slides out. Leave empty to slide this object.
+    public Transform drawerToMove;
+    // How far it slides. Leave at 0, 0, 0 for nothing to move.
+    public Vector3 slideAmount = new Vector3(0, 0, 0);
+
     string typed = "";
     string message = "";
     bool opened = false;
@@ -97,8 +102,11 @@ public class DrawerLock : MonoBehaviour
             if (typed.ToUpper() == correctCode)
             {
                 opened = true;
-                notebook.SetActive(true);
-                transform.localPosition += new Vector3(0, 0, -1);
+                if (notebook != null) notebook.SetActive(true);
+
+                Transform mover = drawerToMove != null ? drawerToMove : transform;
+                mover.localPosition += slideAmount;
+
                 ClosePanel();
                 messageUntil = Time.time + 4f;
                 return;
