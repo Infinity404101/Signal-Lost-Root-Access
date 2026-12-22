@@ -2,6 +2,12 @@ using UnityEngine;
 
 public class HoldableItem : MonoBehaviour, IInteractable
 {
+    public GameObject codeText;   // the "SIGNAL" text (leave empty for the detector)
+
+    [Header("Hold offset")]                 
+    public Vector3 holdPositionOffset;      
+    public Vector3 holdRotationOffset;       
+
     Rigidbody rb;
     Collider[] cols;
 
@@ -9,23 +15,35 @@ public class HoldableItem : MonoBehaviour, IInteractable
     {
         rb = GetComponent<Rigidbody>();
         cols = GetComponentsInChildren<Collider>();
+        if (codeText) codeText.SetActive(false);
+    }
+
+    void Start()
+    {
+        if (rb) rb.isKinematic = true;   // stays still in the chest
     }
 
     public void Interact()
     {
-        PlayerHolder.Instance.Pick(this);
+        if (PlayerHolder.Instance.Held == null)
+            PlayerHolder.Instance.Pick(this);
     }
 
     public void OnPicked()
     {
         if (rb) rb.isKinematic = true;
-        foreach (var c in cols) c.enabled = false; // stops it blocking the interact ray and the player
+        foreach (var c in cols) c.enabled = false;
     }
 
     public void OnDropped()
     {
-        transform.SetParent(null);
         foreach (var c in cols) c.enabled = true;
         if (rb) rb.isKinematic = false;
+        if (codeText) codeText.SetActive(false);
+    }
+
+    public void SetInspecting(bool inspecting)
+    {
+        if (codeText) codeText.SetActive(inspecting);
     }
 }
