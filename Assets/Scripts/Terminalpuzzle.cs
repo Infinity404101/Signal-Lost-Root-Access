@@ -16,19 +16,11 @@ public class TerminalPuzzle : MonoBehaviour
         "User 04 - Dr. Morgan"
     };
 
-    string[] hints = new string[]
-    {
-        "Something unusual happened on the security system. Check the recent activity.",
-        "Compare the login times with the information in the scientist's notebook.",
-        "User 03 - Dr. Carter accessed the system at 03:47 AM, after all employees had left."
-    };
-
     int selected = -1;
     string message = "";
     bool solved = false;
     bool panelOpen = false;
     bool lookingAt = false;
-    int hintsShown = 0;
 
     AudioSource audioSource;
     CursorLockMode savedLock;
@@ -162,15 +154,5 @@ public class TerminalPuzzle : MonoBehaviour
 
         GUI.Label(new Rect(x + 20, y + 280, w - 40, 25), message);
 
-        if (GUI.Button(new Rect(x + 20, y + 320, 100, 30), "Hint"))
-        {
-            if (hintsShown < hints.Length) hintsShown++;
-        }
-
-        for (int i = 0; i < hintsShown; i++)
-        {
-            GUI.Label(new Rect(x + 20, y + 360 + i * 40, w - 40, 40),
-                "Hint " + (i + 1) + ": " + hints[i]);
-        }
     }
 }
