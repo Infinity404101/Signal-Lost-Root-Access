@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 651e457b42726324aac5add966eb5f8f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 416342
+  packageName: Three Drawer Nightstand
+  packageVersion: 1.0
+  assetPath: Assets/Three_Drawer_Nightstand/Settings/NightstandPipeline.asset
+  uploadId: 1018100

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class HoldableItem : MonoBehaviour, IInteractable
 {
@@ -10,6 +11,8 @@ public class HoldableItem : MonoBehaviour, IInteractable
 
     Rigidbody rb;
     Collider[] cols;
+
+    public UnityEvent onPickedUp;
 
     void Awake()
     {
@@ -33,6 +36,7 @@ public class HoldableItem : MonoBehaviour, IInteractable
     {
         if (rb) rb.isKinematic = true;
         foreach (var c in cols) c.enabled = false;
+        onPickedUp.Invoke();
     }
 
     public void OnDropped()
