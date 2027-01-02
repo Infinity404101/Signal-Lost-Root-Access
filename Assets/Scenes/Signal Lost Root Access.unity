@@ -403,6 +403,8 @@ GameObject:
   - component: {fileID: 17504139}
   - component: {fileID: 17504141}
   - component: {fileID: 17504142}
+  - component: {fileID: 17504143}
+  - component: {fileID: 17504144}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -547,6 +549,36 @@ MonoBehaviour:
   activeColour: {r: 0.3, g: 1, b: 0.4, a: 1}
   showRing: 1
   smoothing: 14
+--- !u!114 &17504143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17504137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b7e648be8b76f441ac094044e367b43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartMenu
+  gameTitle: 'Signal Lost: Root Access'
+  subtitle: 
+  player: {fileID: 0}
+  skipAfterRestart: 1
+--- !u!114 &17504144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17504137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c2c0b4889fcbb647a095605f9dfb496, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
+  key: 27
+  player: {fileID: 0}
 --- !u!1 &20751454
 GameObject:
   m_ObjectHideFlags: 0
