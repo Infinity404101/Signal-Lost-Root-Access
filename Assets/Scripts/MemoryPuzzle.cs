@@ -38,6 +38,11 @@ public class MemoryPuzzle : MonoBehaviour
     AudioClip[] tones;
     AudioClip buzz, success;
 
+    public bool startPowered = true;      // untick so it waits for the network
+    bool powered;
+    const string LockedMessage =
+        "EMERGENCY ACCESS LOCKED \u2013 COMPLETE THE SECURITY MEMORY TEST.\n\n<size=70%>[E] START</size>";
+
     void Awake()
     {
         audioSrc = gameObject.AddComponent<AudioSource>();
@@ -55,14 +60,29 @@ public class MemoryPuzzle : MonoBehaviour
 
     void Start()
     {
+        powered = startPowered;
         if (emergencyExit) emergencyExit.SetActive(false);
-        SetMessage("EMERGENCY ACCESS LOCKED \u2013 COMPLETE THE SECURITY MEMORY TEST.\n\n<size=70%>[E] START</size>");
+
+        if (powered) { SetMessage(LockedMessage); DimAll(); }
+        else
+        {
+            SetMessage("NO NETWORK SIGNAL\n<size=70%>CAMERA FEEDS OFFLINE</size>");
+            for (int i = 0; i < monitorScreens.Length; i++) Glow(monitorScreens[i], Color.black, 0f);
+        }
+    }
+
+    public void PowerOn()
+    {
+        if (powered) return;
+        powered = true;
+        SetMessage(LockedMessage);
         DimAll();
+        audioSrc.PlayOneShot(success);
     }
 
     void Update()
     {
-        if (state != State.Idle) return;
+        if (!powered || state != State.Idle) return;
         for (int i = 0; i < monitorScreens.Length; i++)       // slow idle pulse
             Glow(monitorScreens[i], colours[i], 0.3f + 0.25f * Mathf.Sin(Time.time * 2f + i * 1.5f));
     }
@@ -70,6 +90,8 @@ public class MemoryPuzzle : MonoBehaviour
     // Called by the terminal monitor
     public void StartOrReplay()
     {
+        if (!powered) return;
+
         if (state == State.Idle)
         {
             if (randomiseEachRun)
@@ -85,7 +107,7 @@ public class MemoryPuzzle : MonoBehaviour
     // Called by the control panel buttons
     public void Press(int index)
     {
-        if (state != State.Input) return;
+        if (!powered || state != State.Input) return;
 
         if (index == sequence[progress])
         {
