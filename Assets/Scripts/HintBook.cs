@@ -148,16 +148,57 @@ public class HintBook : MonoBehaviour
         UIKit.MakeText("Sub", book, top, new Vector2(1000, 34), new Vector2(0, -85),
             "Each hint costs time. Later hints cost more.", 24, new Color(1f, 0.75f, 0.3f));
 
-        // Puzzle list (left)
-        puzzleButtons = new Button[puzzles.Count];
-        for (int i = 0; i < puzzles.Count; i++)
+        // Puzzle list (left) inside a scroll view
+        int n = puzzles.Count;
+        const float btnH = 60f, step = 70f;
+        float contentH = n * step + 10f;
+
+        var viewRT = UIKit.MakeRect("PuzzleScroll", book, topLeft, new Vector2(320, 440), new Vector2(190, -420));
+        var viewBg = viewRT.gameObject.AddComponent<Image>();
+        viewBg.color = new Color(0, 0, 0, 0.25f);            // also lets the empty area be dragged
+        viewRT.gameObject.AddComponent<RectMask2D>();        // clips buttons outside the box
+
+        var content = UIKit.MakeRect("Content", viewRT, new Vector2(0.5f, 1f), new Vector2(300, contentH), Vector2.zero);
+        content.pivot = new Vector2(0.5f, 1f);
+        content.anchoredPosition = Vector2.zero;
+
+        puzzleButtons = new Button[n];
+        for (int i = 0; i < n; i++)
         {
             int idx = i;
-            var b = UIKit.MakeButton("Puzzle" + i, book, topLeft, new Vector2(300, 60), new Vector2(190, -240 - i * 75), 26, out var label);
+            var b = UIKit.MakeButton("Puzzle" + i, content, new Vector2(0.5f, 1f), new Vector2(280, btnH),
+                                     new Vector2(0, -(5f + btnH / 2f) - i * step), 26, out var label);
             label.text = puzzles[i].title;
             b.onClick.AddListener(() => { selected = idx; Refresh(); });
             puzzleButtons[i] = b;
         }
+
+        // Scrollbar (to the right of the list)
+        var trackRT = UIKit.MakeRect("ScrollTrack", book, topLeft, new Vector2(12, 440), new Vector2(362, -420));
+        var trackImg = trackRT.gameObject.AddComponent<Image>();
+        trackImg.color = new Color(0.12f, 0.16f, 0.12f, 1f);
+
+        var handleRT = UIKit.MakeRect("Handle", trackRT, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+        handleRT.anchorMin = Vector2.zero;
+        handleRT.anchorMax = Vector2.one;
+        handleRT.sizeDelta = Vector2.zero;
+        var handleImg = handleRT.gameObject.AddComponent<Image>();
+        handleImg.color = new Color(0.4f, 0.8f, 0.45f, 1f);
+
+        var bar = trackRT.gameObject.AddComponent<Scrollbar>();
+        bar.handleRect = handleRT;
+        bar.targetGraphic = handleImg;
+        bar.direction = Scrollbar.Direction.BottomToTop;
+
+        var scroll = viewRT.gameObject.AddComponent<ScrollRect>();
+        scroll.viewport = viewRT;
+        scroll.content = content;
+        scroll.horizontal = false;
+        scroll.vertical = true;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 30f;
+        scroll.verticalScrollbar = bar;
+        scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
 
         // Selected puzzle name and the 3 hint slots (right)
         puzzleTitle = UIKit.MakeText("PuzzleTitle", book, topLeft, new Vector2(780, 40), new Vector2(770, -150), "", 34, Color.white);

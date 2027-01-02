@@ -461,9 +461,60 @@ MonoBehaviour:
   pauseTimerWhileOpen: 1
   player: {fileID: 0}
   puzzles:
-  - title: 
-    hints: []
-    costSeconds: 
+  - title: The Four Coloured Parrots
+    hints:
+    - Have you noticed anything above you?
+    - There are 4 parrots and 4 buttons what could help you order them?
+    - 'Observe the colours of the parrots, press the correct coloured button in the order they appear '
+    costSeconds: 1e0000003c0000005a000000i
+  - title: Treasure Map
+    hints:
+    - "The map looks like it shows you a path to follow\_"
+    - Is there similar objects anywhere on the map that can then help you?
+    - Follow the white line on the map, when you reach the box input the code SIGNAL to unlock the box
+    costSeconds: 1e0000003c0000005a000000i
+  - title: The Underground Signal Detector
+    hints:
+    - "The detector reacts differently depending on where you stand\_"
+    - The stronger the signal becomes, the closer you are to the hidden entrance
+    - Follow the increasing signal bars and faster beeping until you reach the hidden hatch.
+    costSeconds: 1e0000003c0000005a000000i
+  - title: The locked notebook
+    hints:
+    - "Have you noticed the four fruits\_"
+    - Take the first letter of each fruit what does it spell
+    - Follow the white line on the map, when you reach the box input the code SIGNAL to unlock the box
+    costSeconds: 1e0000003c0000005a000000i
+  - title: Corrupted User Terminal
+    hints:
+    - "Something unusual happened on the security system. Check the recent activity\_"
+    - Compare the login times with the information in the scientist's notebook
+    - "User 03 \u2013 Dr. Carter accessed the system at 03:47 AM, after all employees had left"
+    costSeconds: 1e0000003c0000005a000000i
+  - title: Power switch
+    hints:
+    - "The warning sign helps you out\_"
+    - The order relates to each switches label
+    - Switch on in this order. Generator, main power, cooling, server rack
+    costSeconds: 1e0000003c0000005a000000i
+  - title: Night Shift Login
+    hints:
+    - "Who is on shift \_"
+    - The date is Wednesday, who is on shift on Wednesday, what's their id?
+    - 2244
+    costSeconds: 1e0000003c0000005a000000i
+  - title: 'Network Cable Identification '
+    hints:
+    - The disconnected cables are preventing the server from communicating.
+    - The network diagram shows which cable belongs to each port.
+    - A to Port 3, B to Port 1, C to Port 2, then press Restore Network
+    costSeconds: 1e0000003c0000005a000000i
+  - title: Security Camera Memory Challenge
+    hints:
+    - "The monitors are showing a pattern.\_"
+    - Pay attention to the order in which the monitors flash.
+    - C A D B
+    costSeconds: 1e0000003c0000005a000000i
 --- !u!114 &17504141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2500,6 +2551,145 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 102815002}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &109155335
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 109155336}
+  - component: {fileID: 109155338}
+  - component: {fileID: 109155337}
+  - component: {fileID: 109155339}
+  - component: {fileID: 109155340}
+  m_Layer: 0
+  m_Name: Chest_Up (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &109155336
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109155335}
+  serializedVersion: 2
+  m_LocalRotation: {x: -5.66337e-21, y: -0.99992615, z: -4.6588503e-19, w: 0.012155772}
+  m_LocalPosition: {x: -0.006836891, y: 0.46831512, z: -0.2709179}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1771526074}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!23 &109155337
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109155335}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 9003353085549565770, guid: 25b15e2e62fbab049bca989fb80a7995, type: 3}
+  - {fileID: -2653651044934150266, guid: 25b15e2e62fbab049bca989fb80a7995, type: 3}
+  - {fileID: -4770390735465466038, guid: 25b15e2e62fbab049bca989fb80a7995, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &109155338
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109155335}
+  m_Mesh: {fileID: 3746715350801018169, guid: 25b15e2e62fbab049bca989fb80a7995, type: 3}
+--- !u!114 &109155339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109155335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41b7da76e1a99dd48b18d4a31ab9d24e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CodeLock
+  correctCode: SIGNAL
+  ignoreCase: 1
+  maxLength: 6
+  autoSubmitAtLength: 1
+  hideObjects:
+  - {fileID: 109155335}
+  fullyDisable: 1
+  title: ENTER ACCESS CODE
+  player: {fileID: 0}
+  onSolved:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!65 &109155340
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109155335}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.64251727, y: 0.2605214, z: 0.536332}
+  m_Center: {x: -0.003882722, y: 0.1280869, z: -0.26383013}
 --- !u!1 &124281642
 GameObject:
   m_ObjectHideFlags: 0
@@ -12800,7 +12990,7 @@ Transform:
   m_GameObject: {fileID: 669300278}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071066, z: -0, w: -0.707107}
-  m_LocalPosition: {x: -0.015133858, y: 0.21650028, z: -0.0040683746}
+  m_LocalPosition: {x: -0.015133858, y: 0.532, z: -0.0040683746}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -30051,6 +30241,7 @@ GameObject:
   - component: {fileID: 1771526074}
   - component: {fileID: 1771526073}
   - component: {fileID: 1771526072}
+  - component: {fileID: 1771526075}
   m_Layer: 0
   m_Name: Chest_Bottom
   m_TagString: Untagged
@@ -30131,8 +30322,30 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 669300285}
+  - {fileID: 109155336}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1771526075
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1771526071}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.7736294, y: 0.4705356, z: 0.55231625}
+  m_Center: {x: 0.001419887, y: 0.2352678, z: 0.0028479397}
 --- !u!1 &1773401166
 GameObject:
   m_ObjectHideFlags: 0
